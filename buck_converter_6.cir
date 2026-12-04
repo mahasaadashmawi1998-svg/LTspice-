@@ -1,0 +1,24 @@
+Buck converter
+Vin in 0 12
+Vg g 0 PULSE(0 5 0 10n 10n 5u 10u)
+S1 in sw g 0 SW1
+.model SW1 SW(VT=2.5 VH=0.1 RON=20m ROFF=1Meg)
+D1 0 sw DMOD
+.model DMOD D(IS=1e-10 RS=20m CJO=100p)
+L1 sw lx 22u IC=0
+RL1 lx lo 50m
+C1 lo cx 47u IC=0
+Resr cx 0 50m
+Rload lo 0 5
+.options method=gear maxord=2           * method=gear maxord=2 2 is better than 6 for stablitiy gear smooth switiching ringing 
+*.options reltol=1e-4
+*.options reltol=1e-2
+*.options method=trap
+.control
+  tran 50n 3m  uic
+  meas tran vavg AVG v(lo) FROM=2.5m TO=3m
+  meas tran vpp  PP  v(lo) FROM=2.5m TO=3m
+  plot v(lo) 
+  plot v(sw)
+.endc
+.end
