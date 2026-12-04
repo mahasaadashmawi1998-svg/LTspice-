@@ -1,0 +1,13 @@
+*Floating node
+* first solve :give the node a high-value bleed resistor.
+* second solve :use .Ic to force n1 voltage value .
+V1 in 0 5
+C1 in n1 1u
+*R1 n1 0 100Meg  
+C2 n1 0 1u
+.ic v(n1)=2.5
+.control
+  op
+  print v(n1)
+.endc
+.end

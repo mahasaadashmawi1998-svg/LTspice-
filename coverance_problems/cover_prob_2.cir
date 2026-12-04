@@ -1,0 +1,10 @@
+* Inductor across source
+* add series resistance ,the winding resistance cause it give warning not errors 
+V1 in 0 5
+*RL1 in x 50m
+L1 x 0 10u
+.control
+  op
+  print i(L1)
+.endc
+.end

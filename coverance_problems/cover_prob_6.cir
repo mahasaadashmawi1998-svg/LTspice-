@@ -1,0 +1,11 @@
+Source loop
+V1 a 0 5
+V2 a 0 3
+*.options itl1=1 gminsteps=0 srcsteps=0
+.options itl1=200 gminsteps=50 srcsteps=50
+.control
+  op
+  print v(a)
+.endc
+.end
+

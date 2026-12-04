@@ -1,0 +1,10 @@
+Latch bisection no DC can calculate ambaugis 
+B1 a 0 V = -tanh(100*v(b))
+B2 b 0 V = -tanh(100*v(a))
+*.nodeset v(a)=1 v(b)=-1
+
+.control
+  op
+  print v(a) v(b)
+.endc
+.end
